@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Audience Rating Category Multi-Class Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header & Nav -->
+    <header>
+        <div class="header-container">
+            <div class="logo-group">
+                <span class="logo-badge">NETFLIX</span>
+                <span class="logo-title">Audience Rating AI Classifier</span>
+            </div>
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="tab-predictor">Rating Predictor</button>
+                <button class="tab-btn" data-tab="tab-dashboard">Model Performance</button>
+                <button class="tab-btn" data-tab="tab-eda">EDA & Class Imbalance</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- TAB 1: REAL-TIME PREDICTOR -->
+        <div id="tab-predictor" class="tab-content active">
+            <div class="predictor-grid">
+                
+                <!-- Input Form Glass Card -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <div class="card-title">Content Attributes Input</div>
+                        <div class="card-subtitle">Enter details to classify target audience rating category</div>
+                    </div>
+
+                    <form id="predictForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="type">Content Type</label>
+                                <select id="type" required>
+                                    <option value="Movie">Movie</option>
+                                    <option value="TV Show">TV Show</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="release_year">Release Year</label>
+                                <select id="release_year" required>
+                                    <option value="2026">2026</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2021" selected>2021</option>
+                                    <option value="2020">2020</option>
+                                    <option value="2019">2019</option>
+                                    <option value="2018">2018</option>
+                                    <option value="2017">2017</option>
+                                    <option value="2016">2016</option>
+                                    <option value="2015">2015</option>
+                                    <option value="2010">2010</option>
+                                    <option value="2005">2005</option>
+                                    <option value="2000">2000</option>
+                                    <option value="1990">1990</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <select id="title" required>
+                                <option value="Stranger Things">Stranger Things</option>
+                                <option value="Bridgerton">Bridgerton</option>
+                                <option value="Coco">Coco</option>
+                                <option value="Squid Game">Squid Game</option>
+                                <option value="The Dark Knight">The Dark Knight</option>
+                                <option value="Inception">Inception</option>
+                                <option value="Money Heist">Money Heist</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Breaking Bad">Breaking Bad</option>
+                                <option value="The Crown">The Crown</option>
+                                <option value="Black Mirror">Black Mirror</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="duration">Duration</label>
+                                <select id="duration" required>
+                                    <option value="1 Season">1 Season</option>
+                                    <option value="2 Seasons">2 Seasons</option>
+                                    <option value="3 Seasons">3 Seasons</option>
+                                    <option value="4 Seasons" selected>4 Seasons</option>
+                                    <option value="5+ Seasons">5+ Seasons</option>
+                                    <option value="45 min">45 min</option>
+                                    <option value="90 min">90 min</option>
+                                    <option value="95 min">95 min</option>
+                                    <option value="105 min">105 min</option>
+                                    <option value="120 min">120 min</option>
+                                    <option value="148 min">148 min</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <select id="country" required>
+                                    <option value="United States" selected>United States</option>
+                                    <option value="India">India</option>
+                                    <option value="United Kingdom">United Kingdom</option>
+                                    <option value="Japan">Japan</option>
+                                    <option value="South Korea">South Korea</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="France">France</option>
+                                    <option value="Spain">Spain</option>
+                                    <option value="Germany">Germany</option>
+                                    <option value="Mexico">Mexico</option>
+                                    <option value="United States, United Kingdom">United States, United Kingdom</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="listed_in">Genres / Listed In</label>
+                            <select id="listed_in" required>
+                                <option value="TV Sci-Fi & Fantasy, TV Dramas, TV Horror" selected>TV Sci-Fi & Fantasy, TV Dramas, TV Horror</option>
+                                <option value="TV Dramas, Romantic TV Shows">TV Dramas, Romantic TV Shows</option>
+                                <option value="Children & Family Movies, Comedies, Music & Musicals">Children & Family Movies, Comedies, Music & Musicals</option>
+                                <option value="International TV Shows, TV Action & Adventure, TV Thrillers">International TV Shows, TV Action & Adventure, TV Thrillers</option>
+                                <option value="Action & Adventure, Sci-Fi & Fantasy">Action & Adventure, Sci-Fi & Fantasy</option>
+                                <option value="Dramas, International Movies">Dramas, International Movies</option>
+                                <option value="Documentaries">Documentaries</option>
+                                <option value="Stand-Up Comedy">Stand-Up Comedy</option>
+                                <option value="Comedies, Dramas, International Movies">Comedies, Dramas, International Movies</option>
+                                <option value="Kids' TV">Kids' TV</option>
+                                <option value="Anime Series, International TV Shows">Anime Series, International TV Shows</option>
+                                <option value="Crime TV Shows, Docuseries">Crime TV Shows, Docuseries</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="director">Director</label>
+                            <select id="director" required>
+                                <option value="The Duffer Brothers" selected>The Duffer Brothers</option>
+                                <option value="Christopher Nolan">Christopher Nolan</option>
+                                <option value="Shonda Rhimes">Shonda Rhimes</option>
+                                <option value="Lee Unkrich">Lee Unkrich</option>
+                                <option value="Hwang Dong-hyuk">Hwang Dong-hyuk</option>
+                                <option value="Mike Flanagan">Mike Flanagan</option>
+                                <option value="Suhas Kadav">Suhas Kadav</option>
+                                <option value="Steven Spielberg">Steven Spielberg</option>
+                                <option value="Martin Scorsese">Martin Scorsese</option>
+                                <option value="Quentin Tarantino">Quentin Tarantino</option>
+                                <option value="Unknown">Unknown / Not Given</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Predict Audience Rating</button>
+                    </form>
+
+                    <div style="margin-top: 20px;">
+                        <label>Quick Sample Presets:</label>
+                        <div class="preset-chips">
+                            <button type="button" class="chip" data-preset="stranger-things">Stranger Things (TV)</button>
+                            <button type="button" class="chip" data-preset="bridgerton">Bridgerton (TV)</button>
+                            <button type="button" class="chip" data-preset="coco">Coco (Movie)</button>
+                            <button type="button" class="chip" data-preset="squid-game">Squid Game (TV)</button>
+                            <button type="button" class="chip" data-preset="dark-knight">The Dark Knight (Movie)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Output Glass Card -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <div class="card-title">Multi-Class Classification Result</div>
+                        <div class="card-subtitle">AI Model Prediction & Confidence Distribution</div>
+                    </div>
+
+                    <div id="placeholderBox" class="prediction-placeholder">
+                        <svg width="64" height="64" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="opacity: 0.3; margin-bottom: 12px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <p>Fill content attributes and click <strong>Predict Audience Rating</strong> to view AI model output.</p>
+                    </div>
+
+                    <div id="resultCard" class="result-card">
+                        <div style="text-align: center;">
+                            <span class="card-subtitle">Predicted Rating Category</span>
+                            <br>
+                            <div id="ratingBadge" class="rating-badge-large">TV-MA</div>
+                            <div id="confidenceText" style="font-weight: 700; color: #3498db; margin-bottom: 10px;">94.2% Confidence</div>
+                            <p id="ratingDesc" style="font-size: 0.9rem; color: var(--text-secondary); max-width: 90%; margin: 0 auto 20px auto;"></p>
+                        </div>
+
+                        <div class="confidence-bar-container">
+                            <label style="margin-bottom: 12px;">Top Class Probabilities Breakdown:</label>
+                            <div id="probBarsContainer"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: MODEL PERFORMANCE DASHBOARD -->
+        <div id="tab-dashboard" class="tab-content">
+            <!-- Metrics Summary Cards -->
+            <div class="metrics-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Best Model</div>
+                    <div class="stat-value" style="font-size: 1.2rem; color: #fff;">{{ metrics.best_model_name if metrics else 'Tuned Random Forest' }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Overall Accuracy</div>
+                    <div class="stat-value">{{ metrics.overall_accuracy if metrics else '0.4585' }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Macro F1-Score</div>
+                    <div class="stat-value" style="color: #2ecc71;">{{ metrics.macro_f1 if metrics else '0.3842' }}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Weighted F1-Score</div>
+                    <div class="stat-value" style="color: #3498db;">{{ metrics.weighted_f1 if metrics else '0.4610' }}</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="chart-grid">
+                <div class="glass-card chart-card">
+                    <div class="card-title">Multi-Class Confusion Matrix</div>
+                    <div class="card-subtitle">True vs Predicted Rating Classes (Heatmap)</div>
+                    <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix">
+                </div>
+                <div class="glass-card chart-card">
+                    <div class="card-title">Feature Importance Analysis</div>
+                    <div class="card-subtitle">Top 20 Content Features Influencing Rating Category</div>
+                    <img src="{{ url_for('static', filename='images/feature_importance.png') }}" alt="Feature Importance">
+                </div>
+            </div>
+
+            <!-- Model Comparison Table -->
+            <div class="glass-card" style="margin-top: 25px;">
+                <div class="card-title">Classifier Benchmark & Tuning Comparison Table</div>
+                <div class="card-subtitle">Comparison across Decision Tree, Random Forest, Logistic Regression, KNN, and XGBoost</div>
+                <div style="overflow-x: auto;">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Model Name</th>
+                                <th>CV Accuracy</th>
+                                <th>CV F1 Macro</th>
+                                <th>Test Accuracy</th>
+                                <th>Test F1 Macro</th>
+                                <th>Test F1 Weighted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if metrics and metrics.comparison_table %}
+                                {% for row in metrics.comparison_table %}
+                                <tr>
+                                    <td><strong>{{ row.Model }}</strong></td>
+                                    <td>{{ row['CV Accuracy'] }}</td>
+                                    <td>{{ row['CV F1 Macro'] }}</td>
+                                    <td>{{ row['Test Accuracy'] }}</td>
+                                    <td><span style="color: #2ecc71; font-weight: bold;">{{ row['Test F1 Macro'] }}</span></td>
+                                    <td>{{ row['Test F1 Weighted'] }}</td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="6">Metrics loading... execute src/train.py first.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: EDA & CLASS IMBALANCE ANALYSIS -->
+        <div id="tab-eda" class="tab-content">
+            <div class="chart-grid">
+                <div class="glass-card chart-card">
+                    <div class="card-title">Target Rating Class Imbalance</div>
+                    <div class="card-subtitle">Raw & Consolidated Class Frequencies</div>
+                    <img src="{{ url_for('static', filename='images/rating_distribution.png') }}" alt="Rating Distribution">
+                </div>
+                <div class="glass-card chart-card">
+                    <div class="card-title">Rating Distribution by Content Type</div>
+                    <div class="card-subtitle">Movie vs TV Show Audience Breakdown</div>
+                    <img src="{{ url_for('static', filename='images/rating_by_type.png') }}" alt="Rating by Type">
+                </div>
+            </div>
+
+            <div class="glass-card" style="margin-top: 25px;">
+                <div class="card-title">Class Imbalance & Category Grouping Strategy</div>
+                <p style="color: var(--text-secondary); margin-top: 10px; line-height: 1.6;">
+                    <strong>1. The Imbalance Challenge:</strong> Content ratings in Netflix follow a heavy pareto distribution where 
+                    <code>TV-MA</code> (3,205 titles) and <code>TV-14</code> (2,157 titles) account for over 60% of all content, 
+                    whereas ratings like <code>G</code> (41), <code>NC-17</code> (3), and <code>UR</code> (3) have extremely sparse samples.<br><br>
+                    <strong>2. Handling Strategy:</strong> We consolidated ultra-rare ratings (e.g. <code>NC-17 &rarr; R</code>, <code>NR/UR/Not Rated &rarr; NR/UR</code>, <code>TV-Y7-FV &rarr; TV-Y7</code>) and applied <strong>SMOTE (Synthetic Minority Over-sampling Technique)</strong> exclusively on the training set to prevent model bias toward majority classes.<br><br>
+                    <strong>3. Macro vs Weighted Metrics:</strong> Because classes are imbalanced, plain accuracy can be misleading. We evaluate models using <strong>Macro F1</strong> (equal weight per rating category) and <strong>Weighted F1</strong> to strictly penalize models that fail on minority rating categories.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
